@@ -58,34 +58,61 @@ const Counter: React.FC<CounterProps> = ({ end, suffix = '', duration = 2000, ti
   return (
     <div 
       ref={countRef}
-      className={`text-center transition-all duration-1000 ${
-        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-      }`}
+      className="bg-white rounded-lg p-6 shadow-sm"
     >
-      <div className="flex items-center justify-center mb-4">
-        <span className="text-6xl md:text-8xl font-bold counter text-gradient">
+      <div className="flex items-center mb-2">
+        <span className="text-5xl font-bold text-black">
           {count}
         </span>
-        <span className="text-4xl md:text-6xl font-bold text-accent ml-2">
+        <span className="text-4xl font-bold text-[#F15533] ml-2">
           {suffix}
         </span>
       </div>
-      <h3 className="text-2xl font-bold mb-2">{title}</h3>
-      <p className="text-muted-foreground max-w-xs mx-auto">{description}</p>
+      <h3 className="text-lg font-medium mb-1">{title}</h3>
+      <p className="text-gray-600 text-sm">{description}</p>
     </div>
   );
 };
 
 const StatsSection = () => {
+  const [isVisible, setIsVisible] = useState(false);
+  const sectionRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+        }
+      },
+      { threshold: 0.2 }
+    );
+
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <section className="py-20 px-6 bg-surface-dark">
+    <section ref={sectionRef} className="py-20 px-6 bg-white">
       <div className="container mx-auto">
-        <div className="grid md:grid-cols-3 gap-12">
+        <div className="max-w-5xl mx-auto mb-16 text-center">
+          <h2 className="text-4xl md:text-5xl font-bold mb-8 leading-tight">
+            <span className="text-[#F15533]">Building</span> brands, 
+            <span className="text-[#F15533]"> boosting</span> businesses,<br />
+            and <span className="text-[#F15533]">redefining</span> possibilities. Let's<br />
+            grow your brand together.
+          </h2>
+        </div>
+
+        <div className="grid md:grid-cols-3 gap-8">
           <Counter
-            end={250}
+            end={38}
             suffix="+"
             title="Projects Delivered"
-            description="We've successfully completed over 250 projects—and we're just getting started!"
+            description="We've successfully completed over 38 projects—and we're just getting started!"
           />
           <Counter
             end={70}
@@ -94,10 +121,10 @@ const StatsSection = () => {
             description="Our strategies have helped clients achieve up to 70% revenue growth in just one year!"
           />
           <Counter
-            end={500}
+            end={15}
             suffix="+"
             title="Happy Clients"
-            description="More than 500 satisfied clients trust us to bring their ideas to life."
+            description="More than 15 satisfied clients trust us to bring their ideas to life."
           />
         </div>
       </div>

@@ -12,6 +12,12 @@ export default {
         "2xl": "1400px",
       },
     },
+    fontFamily: {
+      sans: ['Inter var', 'Inter', 'system-ui', 'sans-serif'],
+      heading: ['Montserrat', 'Inter var', 'sans-serif'],
+      display: ['Poppins', 'system-ui', 'sans-serif'],
+      mono: ['JetBrains Mono', 'monospace'],
+    },
     extend: {
       colors: {
         border: "hsl(var(--border))",

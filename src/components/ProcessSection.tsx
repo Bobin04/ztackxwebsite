@@ -28,64 +28,88 @@ const ProcessStep: React.FC<ProcessStepProps> = ({ number, title, description, d
     return () => observer.disconnect();
   }, [delay]);
 
+  // Determine if this is the first step (black background) or other steps (light background)
+  const isFirstStep = number === 1;
+  
   return (
     <div 
       ref={stepRef}
-      className={`text-center transition-all duration-700 ${
+      className={`transition-all duration-700 ${
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
       }`}
     >
-      <div className="relative mb-6">
-        <div className="w-20 h-20 bg-gradient-to-r from-brand-orange to-brand-yellow rounded-full flex items-center justify-center mx-auto glow-effect">
-          <span className="text-2xl font-bold text-black">{number}</span>
+      <div className={`h-full rounded-3xl ${isFirstStep ? 'bg-black text-white' : 'bg-gray-100 text-black'} p-8`}>
+        <div className="flex flex-col h-full">
+          <div className="mb-6">
+            <span className={`text-[120px] font-bold leading-none ${isFirstStep ? 'text-white' : 'text-accent'}`}>
+              {number}
+            </span>
+          </div>
+          
+          <h3 className="text-2xl font-bold mb-4">
+            {title}
+          </h3>
+          
+          <p className={`leading-relaxed text-base ${isFirstStep ? 'text-gray-300' : 'text-gray-700'}`}>
+            {description}
+          </p>
         </div>
       </div>
-      <h3 className="text-2xl font-bold mb-4">{title}</h3>
-      <p className="text-muted-foreground leading-relaxed">{description}</p>
     </div>
   );
 };
 
 const ProcessSection = () => {
   return (
-    <section className="py-20 px-6" id="process">
-      <div className="container mx-auto">
+    <section className="py-24 px-6 relative overflow-hidden" id="process">
+      {/* Background elements */}
+      <div className="absolute inset-0 bg-gradient-to-b from-background via-surface-dark/50 to-background" />
+      <div className="absolute top-0 left-1/4 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
+      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-brand-yellow/5 rounded-full blur-3xl" />
+      
+      <div className="container mx-auto relative z-10">
+        {/* Modern section header */}
         <div className="text-center mb-16">
-          <p className="text-accent font-semibold mb-4">Process</p>
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
-            How we make magic happen
+          <div className="inline-flex items-center px-4 py-2 rounded-full bg-accent/10 border border-accent/20 mb-6">
+            <span className="text-accent font-semibold text-sm">Our Work Process</span>
+          </div>
+          <h2 className="text-3xl md:text-5xl font-bold mb-6 leading-[1.2]">
+            From idea to impact—<br />
+            our process makes it easy,<br />
+            exciting, and effective!
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Our proven process ensures every project delivers exceptional results
+          <p className="text-lg text-muted-foreground max-w-3xl mx-auto leading-[1.8]">
+            Our proven process ensures every project delivers exceptional results 
+            through strategic planning, creative execution, and continuous optimization.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-4 gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
           <ProcessStep
             number={1}
-            title="Discovery"
-            description="We dive deep into understanding your business, goals, and target audience to create the perfect strategy."
+            title="Discover & Strategize"
+            description="We dive deep into understanding your brand, goals, and audience. Through collaborative discussions and research, we craft a clear roadmap tailored to your needs."
             delay={0}
           />
           
           <ProcessStep
             number={2}
-            title="Strategy"
-            description="Based on our findings, we craft a comprehensive plan that aligns with your objectives and market needs."
+            title="Design"
+            description="Our creative team develops visually stunning designs that align with your brand identity and business objectives."
             delay={200}
           />
           
           <ProcessStep
             number={3}
-            title="Design & Develop"
-            description="Our team brings your vision to life with stunning designs and powerful functionality that delivers results."
+            title="Develop"
+            description="We build robust, scalable solutions using cutting-edge technologies that bring your vision to life."
             delay={400}
           />
           
           <ProcessStep
             number={4}
-            title="Launch & Optimize"
-            description="We launch your project and continuously optimize performance to ensure maximum impact and growth."
+            title="Deploy"
+            description="We launch your project with precision, ensuring everything works flawlessly and meets the highest standards of quality."
             delay={600}
           />
         </div>

@@ -11,6 +11,7 @@ interface ReviewProps {
 
 const Review: React.FC<ReviewProps> = ({ name, company, rating, review, avatar, delay = 0 }) => {
   const [isVisible, setIsVisible] = useState(false);
+  const [isHovered, setIsHovered] = useState(false);
   const reviewRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -33,27 +34,67 @@ const Review: React.FC<ReviewProps> = ({ name, company, rating, review, avatar, 
   return (
     <div 
       ref={reviewRef}
-      className={`bg-card rounded-2xl p-6 border border-border card-hover transition-all duration-700 ${
+      className={`group relative overflow-hidden rounded-3xl bg-card/50 backdrop-blur-sm border border-border transition-all duration-700 hover:scale-105 ${
         isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
       }`}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
     >
-      <div className="flex space-x-1 mb-4">
-        {[...Array(rating)].map((_, i) => (
-          <span key={i} className="text-accent text-lg">★</span>
-        ))}
-      </div>
+      {/* Animated border effect */}
+      <div className="absolute inset-0 rounded-3xl border-2 border-transparent group-hover:border-accent/30 transition-all duration-500" />
       
-      <p className="text-muted-foreground mb-6 leading-relaxed">"{review}"</p>
+      {/* Shine effect on hover */}
+      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
       
-      <div className="flex items-center space-x-3">
-        <img 
-          src={avatar} 
-          alt={name}
-          className="w-12 h-12 rounded-full object-cover"
-        />
-        <div>
-          <h4 className="font-semibold">{name}</h4>
-          <p className="text-sm text-muted-foreground">{company}</p>
+      <div className="relative p-8">
+        {/* Rating stars with animation */}
+        <div className="flex space-x-1 mb-6">
+          {[...Array(rating)].map((_, i) => (
+            <span 
+              key={i} 
+              className={`text-accent text-xl transition-all duration-300 ${
+                isHovered ? 'scale-125' : 'scale-100'
+              }`}
+              style={{ transitionDelay: `${i * 100}ms` }}
+            >
+              ★
+            </span>
+          ))}
+        </div>
+        
+        {/* Review text */}
+        <p className="text-muted-foreground mb-8 leading-relaxed text-lg group-hover:text-foreground/80 transition-colors duration-300">
+          "{review}"
+        </p>
+        
+        {/* Client info */}
+        <div className="flex items-center space-x-4">
+          <div className="relative">
+            <img 
+              src={avatar} 
+              alt={name}
+              className="w-16 h-16 rounded-full object-cover border-2 border-accent/20 group-hover:border-accent/40 transition-all duration-300"
+            />
+            {/* Floating accent dot */}
+            <div className={`absolute -top-1 -right-1 w-4 h-4 bg-accent rounded-full transition-all duration-500 ${
+              isHovered ? 'scale-150 opacity-100' : 'scale-0 opacity-0'
+            }`} />
+          </div>
+          <div>
+            <h4 className="font-bold text-lg group-hover:text-accent transition-colors duration-300">
+              {name}
+            </h4>
+            <p className="text-sm text-muted-foreground group-hover:text-foreground/60 transition-colors duration-300">
+              {company}
+            </p>
+          </div>
+        </div>
+        
+        {/* Quote icon */}
+        <div className="absolute top-6 right-6 opacity-10 group-hover:opacity-20 transition-opacity duration-300">
+          <svg className="w-8 h-8 text-accent" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h4v10h-10z"/>
+          </svg>
         </div>
       </div>
     </div>
@@ -62,15 +103,24 @@ const Review: React.FC<ReviewProps> = ({ name, company, rating, review, avatar, 
 
 const ReviewsSection = () => {
   return (
-    <section className="py-20 px-6 bg-surface-dark" id="reviews">
-      <div className="container mx-auto">
+    <section className="py-24 px-6 relative overflow-hidden" id="reviews">
+      {/* Background elements */}
+      <div className="absolute inset-0 bg-gradient-to-b from-surface-dark via-background to-surface-dark" />
+      <div className="absolute top-0 right-1/4 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
+      <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-brand-yellow/5 rounded-full blur-3xl" />
+      
+      <div className="container mx-auto relative z-10">
+        {/* Modern section header */}
         <div className="text-center mb-16">
-          <p className="text-accent font-semibold mb-4">Reviews</p>
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">
+          <div className="inline-flex items-center px-4 py-2 rounded-full bg-accent/10 border border-accent/20 mb-6">
+            <span className="text-accent font-semibold text-sm">Client Reviews</span>
+          </div>
+          <h2 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-foreground via-foreground to-accent bg-clip-text text-transparent">
             What our clients say about us
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Don't just take our word for it - hear from the businesses we've helped transform
+          <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+            Don't just take our word for it - hear from the businesses we've helped transform 
+            and the success stories they've achieved with our partnership.
           </p>
         </div>
 
