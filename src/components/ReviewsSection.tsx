@@ -138,10 +138,10 @@ const ReviewsSection = () => {
           
           <div className="w-full sm:w-1/2 max-w-md">
             <Review
-              name="Varun Kumar"
+              name="Rahul S"
               company="Taxpaie Business Consulting"
               rating={5}
-              review="The website they created for us is not just beautiful, it's a lead-generating machine. Our online inquiries have tripled, and clients constantly compliment our professional image."
+              review="We recently collaborated for our website development and designing, and the results were outstanding. The website is not only visually appealing but also highly user-friendly and responsive. The team delivered a professional and creative website that exceeded our expectations. Highly recommended for anyone looking for quality web solutions."
               avatar="taxpaielogo.png"
               delay={200}
             />
