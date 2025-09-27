@@ -46,13 +46,13 @@ const Review: React.FC<ReviewProps> = ({ name, company, rating, review, avatar, 
       {/* Shine effect on hover */}
       <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent transform -skew-x-12 -translate-x-full group-hover:translate-x-full transition-transform duration-1000" />
       
-      <div className="relative p-8">
+      <div className="relative p-4 sm:p-6 md:p-8">
         {/* Rating stars with animation */}
-        <div className="flex space-x-1 mb-6">
+        <div className="flex space-x-1 mb-4 sm:mb-6">
           {[...Array(rating)].map((_, i) => (
             <span 
               key={i} 
-              className={`text-accent text-xl transition-all duration-300 ${
+              className={`text-accent text-lg sm:text-xl transition-all duration-300 ${
                 isHovered ? 'scale-125' : 'scale-100'
               }`}
               style={{ transitionDelay: `${i * 100}ms` }}
@@ -63,28 +63,28 @@ const Review: React.FC<ReviewProps> = ({ name, company, rating, review, avatar, 
         </div>
         
         {/* Review text */}
-        <p className="text-muted-foreground mb-8 leading-relaxed text-lg group-hover:text-foreground/80 transition-colors duration-300">
+        <p className="text-muted-foreground mb-6 sm:mb-8 leading-relaxed text-sm sm:text-base md:text-lg group-hover:text-foreground/80 transition-colors duration-300">
           "{review}"
         </p>
         
         {/* Client info */}
-        <div className="flex items-center space-x-4">
+        <div className="flex items-center space-x-3 sm:space-x-4">
           <div className="relative">
             <img 
               src={avatar} 
               alt={name}
-              className="w-16 h-16 rounded-full object-cover border-2 border-accent/20 group-hover:border-accent/40 transition-all duration-300"
+              className="w-12 h-12 sm:w-16 sm:h-16 rounded-full object-cover border-2 border-accent/20 group-hover:border-accent/40 transition-all duration-300"
             />
             {/* Floating accent dot */}
-            <div className={`absolute -top-1 -right-1 w-4 h-4 bg-accent rounded-full transition-all duration-500 ${
+            <div className={`absolute -top-1 -right-1 w-3 h-3 sm:w-4 sm:h-4 bg-accent rounded-full transition-all duration-500 ${
               isHovered ? 'scale-150 opacity-100' : 'scale-0 opacity-0'
             }`} />
           </div>
           <div>
-            <h4 className="font-bold text-lg group-hover:text-accent transition-colors duration-300">
+            <h4 className="font-bold text-base sm:text-lg group-hover:text-accent transition-colors duration-300">
               {name}
             </h4>
-            <p className="text-sm text-muted-foreground group-hover:text-foreground/60 transition-colors duration-300">
+            <p className="text-xs sm:text-sm text-muted-foreground group-hover:text-foreground/60 transition-colors duration-300">
               {company}
             </p>
           </div>
@@ -103,7 +103,7 @@ const Review: React.FC<ReviewProps> = ({ name, company, rating, review, avatar, 
 
 const ReviewsSection = () => {
   return (
-    <section className="py-24 px-6 relative overflow-hidden" id="reviews">
+    <section className="py-16 sm:py-20 md:py-24 px-4 sm:px-6 relative overflow-hidden" id="reviews">
       {/* Background elements */}
       <div className="absolute inset-0 bg-gradient-to-b from-surface-dark via-background to-surface-dark" />
       <div className="absolute top-0 right-1/4 w-96 h-96 bg-accent/5 rounded-full blur-3xl" />
@@ -111,73 +111,41 @@ const ReviewsSection = () => {
       
       <div className="container mx-auto relative z-10">
         {/* Modern section header */}
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center px-4 py-2 rounded-full bg-accent/10 border border-accent/20 mb-6">
+        <div className="text-center mb-12 sm:mb-16">
+          <div className="inline-flex items-center px-4 py-2 rounded-full bg-accent/10 border border-accent/20 mb-4 sm:mb-6">
             <span className="text-accent font-semibold text-sm">Client Reviews</span>
           </div>
-          <h2 className="text-4xl md:text-6xl font-bold mb-6 bg-gradient-to-r from-foreground via-foreground to-accent bg-clip-text text-transparent">
+          <h2 className="text-3xl p-2 md:text-6xl font-bold mb-6 bg-gradient-to-r from-foreground via-foreground to-accent bg-clip-text text-transparent">
             What our clients say about us
           </h2>
-          <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
+          <p className="text-sm sm:text-base md:text-lg lg:text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed px-2 sm:px-0">
             Don't just take our word for it - hear from the businesses we've helped transform 
             and the success stories they've achieved with our partnership.
           </p>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
-          <Review
-            name="Sarah Johnson"
-            company="TechStart Inc."
-            rating={5}
-            review="ZtackX transformed our online presence completely. Our website traffic increased by 300% and conversions doubled within 3 months. Their team is incredibly professional and results-driven."
-            avatar="https://images.unsplash.com/photo-1494790108755-2616b612b1e5?w=100&h=100&fit=crop&crop=face"
-            delay={0}
-          />
+        <div className="flex flex-col sm:flex-row justify-center items-center gap-6 sm:gap-8 max-w-4xl mx-auto">
+          <div className="w-full sm:w-1/2 max-w-md">
+            <Review
+              name="Keerthy Vinu"
+              company="Edge Opticals"
+              rating={5}
+              review="We recently received an AI video from ZtackX, and it turned out absolutely superb. The quality and creativity were beyond our expectations. Truly impressed with their work."
+              avatar="edgeopticalslogo.jpg"
+              delay={0}
+            />
+          </div>
           
-          <Review
-            name="Michael Chen"
-            company="GrowthCorp"
-            rating={5}
-            review="The mobile app they developed for us has been a game-changer. User engagement is through the roof, and the design is absolutely stunning. Best investment we've made in years."
-            avatar="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&h=100&fit=crop&crop=face"
-            delay={200}
-          />
-          
-          <Review
-            name="Emily Rodriguez"
-            company="Fashion Forward"
-            rating={5}
-            review="From branding to digital marketing, ZtackX handled everything perfectly. Our brand recognition has skyrocketed, and sales have increased by 250%. Absolutely recommend them!"
-            avatar="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&h=100&fit=crop&crop=face"
-            delay={400}
-          />
-          
-          <Review
-            name="James Wilson"
-            company="Local Biz Solutions"
-            rating={5}
-            review="Their SEO and digital marketing strategies brought us from page 3 to the top of Google search results. The ROI has been incredible - 400% increase in qualified leads."
-            avatar="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&h=100&fit=crop&crop=face"
-            delay={600}
-          />
-          
-          <Review
-            name="Lisa Thompson"
-            company="Creative Studio"
-            rating={5}
-            review="The website they created for us is not just beautiful, it's a lead-generating machine. Our online inquiries have tripled, and clients constantly compliment our professional image."
-            avatar="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&h=100&fit=crop&crop=face"
-            delay={800}
-          />
-          
-          <Review
-            name="David Park"
-            company="E-commerce Plus"
-            rating={5}
-            review="ZtackX built our e-commerce platform from scratch and implemented marketing strategies that resulted in $500K revenue in the first quarter. They truly understand business growth."
-            avatar="https://images.unsplash.com/photo-1519244703995-f4e0f30006d5?w=100&h=100&fit=crop&crop=face"
-            delay={1000}
-          />
+          <div className="w-full sm:w-1/2 max-w-md">
+            <Review
+              name="Varun Kumar"
+              company="Taxpaie Business Consulting"
+              rating={5}
+              review="The website they created for us is not just beautiful, it's a lead-generating machine. Our online inquiries have tripled, and clients constantly compliment our professional image."
+              avatar="taxpaielogo.png"
+              delay={200}
+            />
+          </div>
         </div>
       </div>
     </section>

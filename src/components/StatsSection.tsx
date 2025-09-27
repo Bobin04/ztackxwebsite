@@ -58,18 +58,18 @@ const Counter: React.FC<CounterProps> = ({ end, suffix = '', duration = 2000, ti
   return (
     <div 
       ref={countRef}
-      className="bg-white rounded-lg p-6 shadow-sm"
+      className="bg-white rounded-lg p-4 sm:p-6 shadow-sm"
     >
       <div className="flex items-center mb-2">
-        <span className="text-5xl font-bold text-black">
+        <span className="text-3xl sm:text-4xl md:text-5xl font-bold text-black">
           {count}
         </span>
-        <span className="text-4xl font-bold text-[#F15533] ml-2">
+        <span className="text-2xl sm:text-3xl md:text-4xl font-bold text-[#F15533] ml-1 sm:ml-2">
           {suffix}
         </span>
       </div>
-      <h3 className="text-lg font-medium mb-1">{title}</h3>
-      <p className="text-gray-600 text-sm">{description}</p>
+      <h3 className="text-base sm:text-lg font-medium mb-1">{title}</h3>
+      <p className="text-gray-600 text-xs sm:text-sm">{description}</p>
     </div>
   );
 };
@@ -96,10 +96,10 @@ const StatsSection = () => {
   }, []);
 
   return (
-    <section ref={sectionRef} className="py-20 px-6 bg-white">
+    <section ref={sectionRef} className="py-16 sm:py-20 px-4 sm:px-6 bg-white">
       <div className="container mx-auto">
-        <div className="max-w-5xl mx-auto mb-16 text-center">
-          <h2 className="text-4xl md:text-5xl font-bold mb-8 leading-tight">
+        <div className="max-w-5xl mx-auto mb-12 sm:mb-16 text-center">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold mb-6 sm:mb-8 leading-tight px-2 sm:px-0">
             <span className="text-[#F15533]">Building</span> brands, 
             <span className="text-[#F15533]"> boosting</span> businesses,<br />
             and <span className="text-[#F15533]">redefining</span> possibilities. Let's<br />
@@ -107,9 +107,9 @@ const StatsSection = () => {
           </h2>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8">
           <Counter
-            end={38}
+            end={20}
             suffix="+"
             title="Projects Delivered"
             description="We've successfully completed over 38 projects—and we're just getting started!"
