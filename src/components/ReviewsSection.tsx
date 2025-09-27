@@ -130,7 +130,7 @@ const ReviewsSection = () => {
               name="Keerthy Vinu"
               company="Edge Opticals"
               rating={5}
-              review="We recently received an AI video from ZtackX, and it turned out absolutely superb. The quality and creativity were beyond our expectations. Truly impressed with their work."
+              review="We recently received an AI video from ZtackX, and it turned out absolutely superb. The quality and creativity were beyond our expectations. Truly impressed with their work. We look forward to working with them again.."
               avatar="edgeopticalslogo.jpg"
               delay={0}
             />
@@ -141,7 +141,7 @@ const ReviewsSection = () => {
               name="Rahul S"
               company="Taxpaie Business Consulting"
               rating={5}
-              review="We recently collaborated for our website development and designing, and the results were outstanding. The website is not only visually appealing but also highly user-friendly and responsive. The team delivered a professional and creative website that exceeded our expectations. Highly recommended for anyone looking for quality web solutions."
+              review="We collaborated on our website development and design, and the results were outstanding visually appealing and responsive. The team delivered a professional, creative site that exceeded our expectations. Highly recommended!"
               avatar="taxpaielogo.png"
               delay={200}
             />
